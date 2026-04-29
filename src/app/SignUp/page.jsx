@@ -26,12 +26,41 @@ const SignUp = () => {
             [e.target.name]: e.target.value
         });
     };
-
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+      
+        try {
+          const res = await fetch('/api/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              firstName: formData.firstName,
+              lastName: formData.lastName,
+              email: formData.email,
+              password: formData.password,
+              confirmPassword: formData.confirmPassword,
+            }),
+          });
+      
+          const data = await res.json();
+      
+          if (!res.ok) {
+            alert(data.message || 'Sign up failed');
+            return;
+          }
+      
+          alert('Account created successfully');
+          // optionally: router.push('/SignIn')
+        } catch (err) {
+          alert('Something went wrong, please try again.');
+        }
+      };
+      
+    //const handleSubmit = (e) => {
+    //    e.preventDefault();
         // Handle sign up logic here
-        console.log('Sign up:', formData, agreeToTerms);
-    };
+    //    console.log('Sign up:', formData, agreeToTerms);
+    //};
 
     return (
         <div className="min-h-screen flex">

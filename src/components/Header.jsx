@@ -24,6 +24,7 @@ const Header = () => {
     { label: 'Mycourses', href: '/stud-mycourses' },
     { label: 'students', href: '/students' },
     { label: 'chatbot', href: '/chatbot' },
+    
 
   ];
 
